@@ -1,0 +1,30 @@
+name: esphub
+description: 本地 ESP 固件烧录 / 导出 / 串口监视工具（ESPhub Flutter 版）
+publish_to: none
+version: 0.2.0+2
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  path_provider: ^2.1.0
+  dynamic_color: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+# path_provider_android 2.3.x / shared_preferences_android 2.5.5 起改用 jni/FFI，
+# 会连带要求下载整个 Android NDK（约 2GB）。这两版用纯 Java 平台通道，功能一致。
+dependency_overrides:
+  path_provider_android: 2.2.15
+  shared_preferences_android: 2.3.4
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,40 @@
+name: Windows build (disabled by default)
+
+# 需求 3：桌面端任务写好但默认不触发。
+# 只有手动 workflow_dispatch，或把下面的 tags / paths 条件放开才会跑。
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "临时验证用，不产出正式发布物"
+        required: false
+        default: "manual"
+
+concurrency:
+  group: windows-build
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    if: ${{ false }}   # ← 默认关闭：改成 github.repository_visibility != 'private' 之类条件即可启用
+    name: Build Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - name: Enable desktop
+        run: flutter config --enable-windows-desktop
+      - name: Dependencies
+        run: flutter pub get
+      - name: Build
+        run: flutter build windows --release
+      - name: Zip
+        run: Compress-Archive -Path build\windows\runner\Release\* -DestinationPath ESPhub-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESPhub-windows
+          path: ESPhub-windows.zip

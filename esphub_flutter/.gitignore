@@ -1,0 +1,11 @@
+.dart_tool/
+.packages
+build/
+pubspec.lock
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/local.properties
+.idea/
+*.iml
+.DS_Store
